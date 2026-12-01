@@ -16,6 +16,8 @@ button.primary,button.secondary{font:700 16px "Atkinson Hyperlegible";border-rad
 .summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--soft);padding:14px;border-radius:12px}.stat strong{display:block;font:800 28px "Bricolage Grotesque"}
 .topiclist{display:grid;gap:8px;grid-template-columns:1fr 1fr}.topiclist span{background:#f2f6f7;border-radius:9px;padding:8px 10px;font-size:14px}
 @media(min-width:600px){.steps{grid-template-columns:1fr 1fr}.steps .wide{grid-column:1/-1}}@media(max-width:480px){.topiclist{grid-template-columns:1fr}}
+
+.frac-note{background:var(--soft);padding:10px;border-radius:10px}
 </style></head><body><main>
 <div class="top"><a href="../">← Portal de estudos</a><a href="./">Resumo antigo de Física (Ondulatória)</a></div>
 <div class="kicker">Aba EXAME · 2ª série do Ensino Médio · 2026</div><h1>Exame final de Física</h1>
@@ -25,6 +27,21 @@ button.primary,button.secondary{font:700 16px "Atkinson Hyperlegible";border-rad
 <p><b>Como vamos estudar:</b> uma pergunta por vez. Se errar, você recebe uma explicação curta, passo a passo, e pode ouvi-la em voz alta.</p>
 <div class="formula">Dados → O que pede → Fórmula → Substituição → Cálculo → Unidade</div>
 <p class="small muted">As fórmulas destacadas como “anotações” correspondem ao material de aula enviado. Os tópicos sem fórmula nas anotações serão explicados separadamente, sem atribuí-los ao PDF.</p><button class="primary" id="start">Começar exame de treino</button></div>
+<div class="panel" id="fractions">
+<h2>Matemática que a Física precisa</h2>
+<p class="muted">Treino separado para fortalecer as frações usadas nas questões de Coulomb, campo elétrico, resistores em paralelo, óptica e ondas estacionárias.</p>
+<div class="formula">Uma fração também representa uma divisão: 1/4 = 1 ÷ 4 = 0,25.</div>
+<div class="meta"><span id="fracTopic">Comece pelo básico</span><span id="fracCount">5 exercícios curtos</span></div>
+<div class="progress"><i id="fracBar" style="width:0%"></i></div>
+<div class="question" id="fracQ">Quanto é 1/4 de 36?</div>
+<div class="options" id="fracOpts">
+<button class="opt" data-i="0"><b>A</b><span>4</span></button><button class="opt" data-i="1"><b>B</b><span>9</span></button><button class="opt" data-i="2"><b>C</b><span>12</span></button>
+</div>
+<div id="fracFb" class="feedback hidden" aria-live="polite"></div>
+<div class="actions hidden" id="fracVoice"><button class="secondary" id="fracSpeak">🔊 Ouvir explicação</button><button class="secondary" id="fracPause">Pausar voz</button><button class="secondary" id="fracStop">Parar voz</button></div>
+<div class="actions"><button class="primary hidden" id="fracNext">Próximo exercício →</button><button class="secondary" id="fracRestart">Recomeçar frações</button></div>
+<p class="small muted">A sequência começa com frações simples e avança para as operações que aparecem nas fórmulas de Física. O objetivo é compreender o caminho, não decorar respostas.</p>
+</div>
 <div class="panel hidden" id="quiz"><div class="meta"><span id="topic"></span><span id="count"></span></div><div class="progress"><i id="bar"></i></div><div class="question" id="q"></div><div class="muted small" id="ask"></div><div class="options" id="opts"></div>
 <div id="fb" class="feedback hidden" aria-live="polite"></div>
 <div class="actions hidden" id="voiceActions"><button class="secondary" id="speak">🔊 Ouvir explicação</button><button class="secondary" id="pause">Pausar voz</button><button class="secondary" id="stop">Parar voz</button></div>
@@ -33,6 +50,23 @@ button.primary,button.secondary{font:700 16px "Atkinson Hyperlegible";border-rad
 <div class="panel hidden" id="end"><h2>Resultado do treino</h2><div class="summary"><div class="stat"><strong id="score">0/20</strong><span>Acertos</span></div><div class="stat"><strong id="pct">0%</strong><span>Aproveitamento</span></div></div><p id="message"></p><p><b>Próximo passo:</b> refaça as questões erradas e ouça novamente as explicações.</p><button class="primary" id="again">Refazer exame de treino</button></div>
 </main>
 <script>
+
+const fractionBank=[
+{topic:"Frações como divisão",q:"Quanto é 1/4 de 36?",a:["4","9","12"],c:1,why:"Um quarto significa dividir por 4. Então fazemos 36 dividido por 4. O resultado é 9.",key:"1/4 de 36 = 36 ÷ 4 = 9."},
+{topic:"Frações equivalentes",q:"Qual fração representa a mesma quantidade que 2/4?",a:["1/2","1/4","2/8"],c:0,why:"Podemos dividir o número de cima e o de baixo por 2. Dois dividido por 2 é 1; quatro dividido por 2 é 2. Portanto, 2/4 é igual a 1/2.",key:"2/4 = 1/2. Divida numerador e denominador pelo mesmo número."},
+{topic:"Multiplicação e divisão",q:"Se a distância dobra, a expressão 1/d² fica quantas vezes menor?",a:["2 vezes","4 vezes","8 vezes"],c:1,why:"Se a distância era d e passa a 2d, o quadrado fica (2d)² = 4d². Por isso, o valor de 1/d² passa a ser um quarto do valor inicial.",key:"(2d)² = 4d²; o inverso fica 1/4. Isso aparece no campo elétrico."},
+{topic:"Soma de frações",q:"Quanto é 1/6 + 1/6?",a:["1/12","2/6, que equivale a 1/3","2/12"],c:1,why:"Como os denominadores são iguais, somamos os números de cima e mantemos o de baixo: 1 mais 1 é 2, sobre 6. Simplificando por 2, fica 1/3.",key:"1/6 + 1/6 = 2/6 = 1/3. Isso ajuda nos resistores em paralelo."},
+{topic:"Inversão de fração",q:"Se 1/R = 1/3, qual é o valor de R?",a:["1/3","3","6"],c:1,why:"Quando temos o inverso de R igual a um terço, R vale 3. Pense que 1 dividido por 3 é 1/3. Para recuperar R, usamos o inverso.",key:"Se 1/R = 1/3, então R = 3. Nos exercícios, confira sempre a equação antes de inverter."}
+];
+let fracPos=0,fracDone=false;
+function fracSpeak(){if(!('speechSynthesis'in window)){alert('A leitura em voz alta não está disponível neste navegador.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('fracFb').innerText);u.lang='pt-BR';u.rate=.86;speechSynthesis.speak(u)}
+function renderFraction(){fracDone=false;const x=fractionBank[fracPos];$('fracTopic').textContent=x.topic;$('fracCount').textContent='Exercício '+(fracPos+1)+' de '+fractionBank.length;$('fracBar').style.width=(fracPos/fractionBank.length*100)+'%';$('fracQ').textContent=x.q;$('fracOpts').innerHTML=x.a.map((v,i)=>'<button class="opt" data-i="'+i+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+v+'</span></button>').join('');$('fracFb').classList.add('hidden');$('fracVoice').classList.add('hidden');$('fracNext').classList.add('hidden');}
+$('fracOpts').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||fracDone)return;fracDone=true;const x=fractionBank[fracPos],pick=+b.dataset.i;document.querySelectorAll('#fracOpts .opt').forEach((o,i)=>{o.disabled=true;if(i===x.c)o.classList.add('good');else if(i===pick)o.classList.add('no')});$('fracFb').className='feedback '+(pick===x.c?'good':'no');$('fracFb').innerHTML='<b>'+(pick===x.c?'Muito bem!':'Vamos por partes.')+'</b><p>Você marcou: <b>'+x.a[pick]+'</b>. Resposta correta: <b>'+x.a[x.c]+'</b>.</p><p>'+x.why+'</p><p><b>Ideia-chave:</b> '+x.key+'</p>';$('fracVoice').classList.remove('hidden');$('fracNext').classList.remove('hidden');$('fracNext').textContent=fracPos===fractionBank.length-1?'Concluir treino':'Próximo exercício →';});
+$('fracNext').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();if(fracPos<fractionBank.length-1){fracPos++;renderFraction()}else{$('fracQ').textContent='Treino concluído! Recomece para praticar novamente.';$('fracOpts').innerHTML='';$('fracFb').className='feedback good';$('fracFb').textContent='Você percorreu os cinco passos de frações. Refaça os exercícios para ganhar segurança.';$('fracVoice').classList.add('hidden');$('fracNext').classList.add('hidden');$('fracBar').style.width='100%';$('fracCount').textContent='Concluído';}};
+$('fracRestart').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();fracPos=0;renderFraction()};
+$('fracSpeak').onclick=fracSpeak;$('fracPause').onclick=()=>{if('speechSynthesis'in window){if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause()}};$('fracStop').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};
+renderFraction();
+
 const bank=[
 {t:"Espelhos planos",q:"Em um espelho plano, um objeto está a 2 m da superfície. A imagem fica:",a:["2 m atrás do espelho","1 m atrás do espelho","4 m atrás do espelho","2 m à frente do espelho"],c:0,why:"Pense na simetria: o espelho forma a imagem à mesma distância que o objeto está na frente. Se o objeto está a 2 metros, a imagem parece estar 2 metros atrás.",f:"Distância da imagem = distância do objeto ao espelho."},
 {t:"Espelhos esféricos — convexo",q:"Um espelho convexo é usado como retrovisor porque forma uma imagem:",a:["Real, invertida e maior","Virtual, direita e menor","Real, direita e menor","Virtual, invertida e maior"],c:1,why:"O espelho convexo é abaulado para fora, como a parte externa de uma colher. Os raios refletidos se espalham, ou seja, divergem. Nosso olho prolonga esses raios para trás do espelho e parece que a imagem está lá. Por isso ela é virtual, direita e menor. A vantagem é enxergar uma área maior.",f:"Espelho convexo: imagem sempre virtual, direita e reduzida."},
