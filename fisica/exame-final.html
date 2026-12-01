@@ -32,7 +32,7 @@ button.primary,button.secondary{font:700 16px "Atkinson Hyperlegible";border-rad
 .lesson[open] summary{background:var(--soft);color:var(--a)}
 .lesson-body{padding:13px 14px}
 .lesson-body p{margin:9px 0}
-.source-note{font-size:12px;color:var(--muted);border-left:3px solid var(--line);padding-left:9px}
+.source-note{font-size:12px;color:var(--muted);border-left:3px solid var(--line);padding-left:9px}\n.finder{background:#eef6f7;border:2px solid var(--a);border-radius:14px;padding:14px;margin:14px 0}.finder-row{display:flex;gap:8px;flex-wrap:wrap}.finder input{flex:1;min-width:180px;font:inherit;padding:11px;border:1px solid var(--line);border-radius:9px}.finder button{font:700 15px "Atkinson Hyperlegible";padding:10px 13px;border:1px solid var(--a);border-radius:9px;background:var(--a);color:#fff;cursor:pointer}.finder-status{font-size:14px;margin-top:8px;color:var(--muted)}.lesson.match{outline:3px solid #d4a017}
 @media(max-width:560px){.calendar-grid{grid-template-columns:1fr}.study-steps{grid-template-columns:1fr 1fr}.study-steps span:last-child{grid-column:1/-1}}
 </style></head><body><main>
 <div class="top"><span><b>Área de estudos · Jorge</b></span><span class="small muted">Tudo nesta página</span></div>
@@ -55,8 +55,8 @@ button.primary,button.secondary{font:700 16px "Atkinson Hyperlegible";border-rad
 <h2>Roteiro de estudo — Física</h2>
 <p>Estude na ordem abaixo. Abra um assunto, leia o resumo, confira as fórmulas e só depois vá às questões. Você pode voltar aqui sempre que precisar.</p>
 <div class="study-steps"><span>1. Ler o conteúdo</span><span>2. Identificar os dados</span><span>3. Escolher a fórmula</span><span>4. Resolver com calma</span><span>5. Conferir o resultado</span></div>
-<div id="topicGuide">
-<details class="lesson" open><summary>01 · Espelhos planos e esféricos</summary><div class="lesson-body"><p><b>Espelho plano:</b> a imagem é virtual, direita, do mesmo tamanho e fica à mesma distância atrás do espelho que o objeto está à frente.</p><p><b>Espelhos esféricos:</b> o côncavo pode formar imagens reais ou virtuais, dependendo da posição do objeto. O convexo forma imagem virtual, direita e reduzida.</p><div class="formula">Equação de Gauss: 1/f = 1/p + 1/p' · Ampliação: A = −p'/p · h' = A·h</div><p><b>Como resolver:</b> identifique f e p; calcule p'; depois calcule A e h'. Use os sinais para classificar a imagem.</p><p class="source-note">Fórmulas presentes nas anotações de aula enviadas.</p></div></details>
+<div class="finder" id="contentFinder"><b>🔎 Encontre um assunto — escreva ou fale</b><p class="small">Exemplo: diga “espelho convexo”. A página abre o conteúdo correspondente para ele.</p><div class="finder-row"><input id="topicSearch" type="search" placeholder="Digite: espelho convexo, Coulomb, refração..." aria-label="Buscar assunto"><button type="button" id="searchTopic">Buscar</button><button type="button" id="voiceTopic">🎙️ Falar</button></div><div class="finder-status" id="finderStatus" aria-live="polite">A busca também reconhece palavras faladas, se o navegador permitir o microfone.</div></div>\n<div id="topicGuide">
+<details class="lesson" open><summary>01 · Espelhos planos e esféricos</summary><div class="lesson-body"><p><b>Espelho plano:</b> a imagem é virtual, direita, do mesmo tamanho e fica à mesma distância atrás do espelho que o objeto está à frente.</p><p><b>Espelho côncavo:</b> pode formar imagens reais ou virtuais, dependendo da posição do objeto.</p><div class="formula" style="background:#fff3d9;border:1px solid #e5c36a"><b>ESPELHO CONVEXO — OLHE AQUI</b><p>É a superfície refletora abaulada para fora. A imagem é sempre <b>virtual, direita e reduzida</b>. Ela aparece atrás do espelho, entre o vértice (V) e o foco (F). A distância focal é negativa (f &lt; 0).</p><p><b>Para lembrar:</b> convexo = imagem menor, direita e virtual. É o tipo usado para ampliar o campo de visão, como em retrovisores externos.</p></div><div class="formula">Equação de Gauss: 1/f = 1/p + 1/p' · Ampliação: A = −p'/p · h' = A·h</div><p><b>Como resolver:</b> identifique f e p; calcule p'; depois calcule A e h'. Use os sinais para classificar a imagem.</p><p class="source-note">Fórmulas presentes nas anotações de aula enviadas.</p></div></details>
 <details class="lesson"><summary>02 · Refração da luz</summary><div class="lesson-body"><p>Refração é a mudança de direção e de velocidade da luz ao passar de um meio para outro. A frequência permanece constante; velocidade e comprimento de onda mudam. Ao entrar em meio de maior índice, a luz diminui a velocidade e se aproxima da normal.</p><div class="formula">Lei de Snell: n₁·sen(i) = n₂·sen(r) · Índice: n = c/v</div><p><b>Como resolver:</b> identifique os índices e o ângulo de incidência; aplique Snell; depois, se necessário, use n=c/v.</p><p class="source-note">Lei de Snell e índice de refração aparecem nas anotações de aula.</p></div></details>
 <details class="lesson"><summary>03 · Lentes esféricas</summary><div class="lesson-body"><p>Lentes convergentes aproximam raios paralelos do eixo e têm foco real. Lentes divergentes afastam os raios e têm foco virtual. A posição do objeto determina a posição e as características da imagem.</p><div class="formula">Equação das lentes: 1/f = 1/p + 1/p' · Vergência: V = 1/f (f em metros)</div><p><b>Como resolver:</b> calcule p'; depois encontre a ampliação e a altura da imagem. Converta a distância focal para metros ao calcular a vergência.</p><p class="source-note">Equação e vergência aparecem nas anotações de aula.</p></div></details>
 <details class="lesson"><summary>04 · Lei de Coulomb</summary><div class="lesson-body"><p>A Lei de Coulomb calcula a intensidade da força elétrica entre duas cargas puntiformes. Cargas de mesmo sinal se repelem; cargas de sinais opostos se atraem. A força diminui com o quadrado da distância.</p><div class="formula">F = k·|Q₁·Q₂|/d²</div><p><b>Como resolver:</b> converta μC para C e cm para m; substitua os módulos das cargas; calcule o módulo e só então determine se a força é atrativa ou repulsiva.</p><p class="source-note">Fórmula presente nas anotações de aula.</p></div></details>
@@ -117,6 +117,31 @@ $('fracNext').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel(
 $('fracRestart').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();fracPos=0;renderFraction()};
 $('fracSpeak').onclick=fracSpeak;$('fracPause').onclick=()=>{if('speechSynthesis'in window){if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause()}};$('fracStop').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};
 renderFraction();
+
+function normalizeText(v){return (v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim()}
+function findTopic(query){
+ const q=normalizeText(query);
+ if(!q){$('finderStatus').textContent='Digite ou fale o nome de um assunto.';return}
+ const lessons=[...document.querySelectorAll('#topicGuide .lesson')];
+ const tokens=q.split(/\\s+/).filter(Boolean);
+ let best=null,bestScore=0;
+ lessons.forEach(el=>{const hay=normalizeText(el.innerText);let score=tokens.reduce((n,t)=>n+(hay.includes(t)?1:0),0);if(hay.includes(q))score+=tokens.length+2;if(score>bestScore){best=el;bestScore=score}});
+ lessons.forEach(el=>el.classList.remove('match'));
+ if(best&&bestScore>0){best.open=true;best.classList.add('match');best.scrollIntoView({behavior:'smooth',block:'center'});$('finderStatus').textContent='Encontrei: '+best.querySelector('summary').innerText+'. O conteúdo foi aberto abaixo.'}
+ else $('finderStatus').textContent='Não encontrei esse nome. Tente “espelho”, “lente” ou “campo elétrico”.';
+}
+$('searchTopic').onclick=()=>findTopic($('topicSearch').value);
+$('topicSearch').addEventListener('keydown',e=>{if(e.key==='Enter')findTopic($('topicSearch').value)});
+$('voiceTopic').onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$('finderStatus').textContent='O reconhecimento de voz não está disponível neste navegador. Digite o assunto no campo de busca.';return}
+ const rec=new SR();rec.lang='pt-BR';rec.interimResults=false;rec.maxAlternatives=1;
+ $('voiceTopic').textContent='🎙️ Ouvindo...';$('finderStatus').textContent='Pode falar o nome do conteúdo.';
+ rec.onresult=e=>{const said=e.results[0][0].transcript;$('topicSearch').value=said;$('finderStatus').textContent='Você disse: “'+said+'”. Procurando...';findTopic(said)};
+ rec.onerror=e=>{$('finderStatus').textContent='Não consegui ouvir ('+e.error+'). Confira a permissão do microfone ou digite o assunto.'};
+ rec.onend=()=>{$('voiceTopic').textContent='🎙️ Falar'};
+ try{rec.start()}catch(e){$('finderStatus').textContent='Não foi possível iniciar o microfone. Tente novamente ou digite.';$('voiceTopic').textContent='🎙️ Falar'}
+};
 
 const bank=[
 {t:"Espelhos esféricos — análise completa",q:"Um objeto de 4 cm está a 25 cm de um espelho côncavo de foco 15 cm. Determine a posição, a ampliação e a altura da imagem; classifique-a.",a:["p'=37,5 cm; A=−1,5; h'=−6 cm; real, invertida e ampliada","p'=37,5 cm; A=+1,5; h'=+6 cm; virtual, direita e ampliada","p'=10 cm; A=−0,4; h'=−1,6 cm; real, invertida e reduzida","p'=15 cm; A=−0,6; h'=−2,4 cm; real, invertida e reduzida"],c:0,why:"1/15=1/25+1/p' → 1/p'=2/75 → p'=37,5 cm. A=−37,5/25=−1,5 e h'=−1,5·4=−6 cm. p' positivo indica imagem real; ampliação negativa indica inversão.",f:"Resolva a equação de Gauss, depois use A=−p'/p e h'=A·h."},
