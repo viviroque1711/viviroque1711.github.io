@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Exame de Física | Jorge</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#0f6e78"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Física Jorge"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="/fisica/manifest.webmanifest"><link rel="icon" href="/fisica/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/fisica/icon.svg"><title>Exame de Física | Jorge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f8fa;--card:#fff;--ink:#17212b;--muted:#596879;--line:#dce3e9;--a:#0f6e78;--soft:#e3f2f3;--ok:#23784a;--okbg:#e5f4e9;--bad:#a73530;--badbg:#fbe9e7}
@@ -32,12 +32,12 @@ button.primary,button.secondary{font:700 16px "Atkinson Hyperlegible";border-rad
 .lesson[open] summary{background:var(--soft);color:var(--a)}
 .lesson-body{padding:13px 14px}
 .lesson-body p{margin:9px 0}
-.source-note{font-size:12px;color:var(--muted);border-left:3px solid var(--line);padding-left:9px}\n.finder{background:#eef6f7;border:2px solid var(--a);border-radius:14px;padding:14px;margin:14px 0}.finder-row{display:flex;gap:8px;flex-wrap:wrap}.finder input{flex:1;min-width:180px;font:inherit;padding:11px;border:1px solid var(--line);border-radius:9px}.finder button{font:700 15px "Atkinson Hyperlegible";padding:10px 13px;border:1px solid var(--a);border-radius:9px;background:var(--a);color:#fff;cursor:pointer}.finder-status{font-size:14px;margin-top:8px;color:var(--muted)}.lesson.match{outline:3px solid #d4a017}
+.source-note{font-size:12px;color:var(--muted);border-left:3px solid var(--line);padding-left:9px}\n.finder{background:#eef6f7;border:2px solid var(--a);border-radius:14px;padding:14px;margin:14px 0}.finder-row{display:flex;gap:8px;flex-wrap:wrap}.finder input{flex:1;min-width:180px;font:inherit;padding:11px;border:1px solid var(--line);border-radius:9px}.finder button{font:700 15px "Atkinson Hyperlegible";padding:10px 13px;border:1px solid var(--a);border-radius:9px;background:var(--a);color:#fff;cursor:pointer}.finder-status{font-size:14px;margin-top:8px;color:var(--muted)}.lesson.match{outline:3px solid #d4a017}.finder-results{display:grid;gap:7px;margin-top:9px}.finder-result{font:700 14px "Atkinson Hyperlegible";text-align:left;padding:10px;border:1px solid var(--a);border-radius:9px;background:#fff;color:var(--ink);cursor:pointer}
 @media(max-width:560px){.calendar-grid{grid-template-columns:1fr}.study-steps{grid-template-columns:1fr 1fr}.study-steps span:last-child{grid-column:1/-1}}
 </style></head><body><main>
 <div class="top"><span><b>Área de estudos · Jorge</b></span><span class="small muted">Tudo nesta página</span></div>
 <div class="kicker">Aba EXAME · 2ª série do Ensino Médio · 2026</div><h1>Exame final de Física</h1>
-<p class="muted">Calendário, conteúdo organizado, revisão, exercícios e gabaritos no mesmo ambiente. Não precisa sair desta página.</p>
+<p class="muted">Calendário, conteúdo organizado, revisão, exercícios e gabaritos no mesmo ambiente. Não precisa sair desta página.</p><div class="panel" id="installPanel"><b>📲 Instalar no celular</b><p class="small">Crie um ícone próprio na tela inicial, como um aplicativo.</p><button class="primary" id="installApp" type="button">Adicionar à tela inicial</button><p class="small muted" id="installHelp">Android: use o botão quando aparecer. iPhone/iPad: toque em Compartilhar e escolha “Adicionar à Tela de Início”.</p></div>
 <div class="panel" id="calendarPanel">
 <h2>Calendário de provas</h2>
 <p class="muted">Acompanhe a sequência de provas sem sair desta página. A prioridade é sempre a próxima avaliação.</p>
@@ -118,26 +118,50 @@ $('fracRestart').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.canc
 $('fracSpeak').onclick=fracSpeak;$('fracPause').onclick=()=>{if('speechSynthesis'in window){if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause()}};$('fracStop').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};
 renderFraction();
 
-function normalizeText(v){return (v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim()}
+
+// Instalação como aplicativo (PWA)
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').textContent='Instalar aplicativo';});
+$('installApp').onclick=async()=>{
+ if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;return}
+ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ $('installHelp').textContent=isIOS?'No Safari: toque no botão Compartilhar (quadrado com seta para cima), role a lista e escolha “Adicionar à Tela de Início”; confirme em Adicionar.':'Se o navegador oferecer “Instalar app” ou “Adicionar à tela inicial”, escolha essa opção no menu ⋮.';
+};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/fisica/sw.js').catch(()=>{}));}
+\nfunction normalizeText(v){return (v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\\s]/g,' ').replace(/\\s+/g,' ').trim()}
+function editDistance(a,b){const row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const old=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=old}}return row[b.length]}
+function wordSimilarity(a,b){if(a===b)return 1;if(!a||!b)return 0;const d=editDistance(a,b);return 1-d/Math.max(a.length,b.length)}
 function findTopic(query){
  const q=normalizeText(query);
  if(!q){$('finderStatus').textContent='Digite ou fale o nome de um assunto.';return}
  const lessons=[...document.querySelectorAll('#topicGuide .lesson')];
- const tokens=q.split(/\\s+/).filter(Boolean);
- let best=null,bestScore=0;
- lessons.forEach(el=>{const hay=normalizeText(el.innerText);let score=tokens.reduce((n,t)=>n+(hay.includes(t)?1:0),0);if(hay.includes(q))score+=tokens.length+2;if(score>bestScore){best=el;bestScore=score}});
- lessons.forEach(el=>el.classList.remove('match'));
- if(best&&bestScore>0){best.open=true;best.classList.add('match');best.scrollIntoView({behavior:'smooth',block:'center'});$('finderStatus').textContent='Encontrei: '+best.querySelector('summary').innerText+'. O conteúdo foi aberto abaixo.'}
- else $('finderStatus').textContent='Não encontrei esse nome. Tente “espelho”, “lente” ou “campo elétrico”.';
+ const qWords=q.split(/\\s+/).filter(Boolean);
+ const ranked=lessons.map(el=>{
+  const title=normalizeText(el.querySelector('summary').innerText);
+  const body=normalizeText(el.innerText);
+  const titleWords=title.split(/\\s+/);
+  const scores=qWords.map(w=>Math.max(...titleWords.map(t=>wordSimilarity(w,t)),...body.split(/\\s+/).slice(0,90).map(t=>wordSimilarity(w,t))));
+  const titleScore=qWords.reduce((sum,w)=>sum+Math.max(...titleWords.map(t=>wordSimilarity(w,t))),0)/qWords.length;
+  const coverage=scores.filter(v=>v>=0.72).length/qWords.length;
+  const exactPhrase=title.includes(q)?0.35:0;
+  return {el,title:el.querySelector('summary').innerText,score:coverage*0.55+titleScore*0.45+exactPhrase};
+ }).sort((a,b)=>b.score-a.score);
+ const top=ranked.filter((r,i)=>r.score>=Math.max(0.48,ranked[0].score-0.16)).slice(0,4);
+ lessons.forEach(el=>{el.classList.remove('match')});
+ if(!top.length||ranked[0].score<0.42){$('finderStatus').textContent='Não encontrei com segurança. Tente falar mais devagar ou digitar uma palavra do assunto.';return}
+ $('finderStatus').textContent='Entendi “'+query+'”. Estas são as aulas mais próximas; toque na correta:';
+ const results=document.createElement('div');results.className='finder-results';
+ top.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.className='finder-result';b.textContent=(i===0?'Mais provável · ':'Também pode ser · ')+r.title;b.onclick=()=>{top.forEach(x=>x.el.classList.remove('match'));r.el.open=true;r.el.classList.add('match');r.el.scrollIntoView({behavior:'smooth',block:'center'});$('finderStatus').textContent='Aula aberta: '+r.title};results.appendChild(b)});
+ const old=$('finderResults');if(old)old.remove();results.id='finderResults';$('finderStatus').after(results);
 }
 $('searchTopic').onclick=()=>findTopic($('topicSearch').value);
 $('topicSearch').addEventListener('keydown',e=>{if(e.key==='Enter')findTopic($('topicSearch').value)});
 $('voiceTopic').onclick=()=>{
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){$('finderStatus').textContent='O reconhecimento de voz não está disponível neste navegador. Digite o assunto no campo de busca.';return}
- const rec=new SR();rec.lang='pt-BR';rec.interimResults=false;rec.maxAlternatives=1;
- $('voiceTopic').textContent='🎙️ Ouvindo...';$('finderStatus').textContent='Pode falar o nome do conteúdo.';
- rec.onresult=e=>{const said=e.results[0][0].transcript;$('topicSearch').value=said;$('finderStatus').textContent='Você disse: “'+said+'”. Procurando...';findTopic(said)};
+ if(!SR){$('finderStatus').textContent='Este navegador não oferece reconhecimento de voz nesta página. No Android, tente Chrome; no iPhone, use a busca digitada se o botão de voz não iniciar.';return}
+ const rec=new SR();rec.lang='pt-BR';rec.interimResults=false;rec.maxAlternatives=3;
+ $('voiceTopic').textContent='🎙️ Ouvindo...';$('finderStatus').textContent='Pode falar o assunto. Vou procurar também palavras parecidas.';
+ rec.onresult=e=>{const alternatives=[...e.results[0]].map(x=>x.transcript);$('topicSearch').value=alternatives[0];findTopic(alternatives[0]);};
  rec.onerror=e=>{$('finderStatus').textContent='Não consegui ouvir ('+e.error+'). Confira a permissão do microfone ou digite o assunto.'};
  rec.onend=()=>{$('voiceTopic').textContent='🎙️ Falar'};
  try{rec.start()}catch(e){$('finderStatus').textContent='Não foi possível iniciar o microfone. Tente novamente ou digite.';$('voiceTopic').textContent='🎙️ Falar'}
