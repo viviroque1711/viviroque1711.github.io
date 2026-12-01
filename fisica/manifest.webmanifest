@@ -1,0 +1,20 @@
+{
+  "name": "Exame de Física — Jorge",
+  "short_name": "Física Jorge",
+  "description": "Conteúdo, calendário e quizzes de Física do Jorge.",
+  "lang": "pt-BR",
+  "start_url": "/fisica/exame-final.html?source=homescreen",
+  "scope": "/fisica/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f8fa",
+  "theme_color": "#0f6e78",
+  "icons": [
+    {
+      "src": "/fisica/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
