@@ -32,7 +32,8 @@ button.primary,button.secondary{font:700 16px "Atkinson Hyperlegible";border-rad
 .lesson[open] summary{background:var(--soft);color:var(--a)}
 .lesson-body{padding:13px 14px}
 .lesson-body p{margin:9px 0}
-.source-note{font-size:12px;color:var(--muted);border-left:3px solid var(--line);padding-left:9px}\n.finder{background:#eef6f7;border:2px solid var(--a);border-radius:14px;padding:14px;margin:14px 0}.finder-row{display:flex;gap:8px;flex-wrap:wrap}.finder input{flex:1;min-width:180px;font:inherit;padding:11px;border:1px solid var(--line);border-radius:9px}.finder button{font:700 15px "Atkinson Hyperlegible";padding:10px 13px;border:1px solid var(--a);border-radius:9px;background:var(--a);color:#fff;cursor:pointer}.finder-status{font-size:14px;margin-top:8px;color:var(--muted)}.lesson.match{outline:3px solid #d4a017}.finder-results{display:grid;gap:7px;margin-top:9px}.finder-result{font:700 14px "Atkinson Hyperlegible";text-align:left;padding:10px;border:1px solid var(--a);border-radius:9px;background:#fff;color:var(--ink);cursor:pointer}
+.source-note{font-size:12px;color:var(--muted);border-left:3px solid var(--line);padding-left:9px}
+.finder{background:#eef6f7;border:2px solid var(--a);border-radius:14px;padding:14px;margin:14px 0}.finder-row{display:flex;gap:8px;flex-wrap:wrap}.finder input{flex:1;min-width:180px;font:inherit;padding:11px;border:1px solid var(--line);border-radius:9px}.finder button{font:700 15px "Atkinson Hyperlegible";padding:10px 13px;border:1px solid var(--a);border-radius:9px;background:var(--a);color:#fff;cursor:pointer}.finder-status{font-size:14px;margin-top:8px;color:var(--muted)}.lesson.match{outline:3px solid #d4a017}.finder-results{display:grid;gap:7px;margin-top:9px}.finder-result{font:700 14px "Atkinson Hyperlegible";text-align:left;padding:10px;border:1px solid var(--a);border-radius:9px;background:#fff;color:var(--ink);cursor:pointer}
 @media(max-width:560px){.calendar-grid{grid-template-columns:1fr}.study-steps{grid-template-columns:1fr 1fr}.study-steps span:last-child{grid-column:1/-1}}
 </style></head><body><main>
 <div class="top"><span><b>Área de estudos · Jorge</b></span><span class="small muted">Tudo nesta página</span></div>
@@ -55,7 +56,8 @@ button.primary,button.secondary{font:700 16px "Atkinson Hyperlegible";border-rad
 <h2>Roteiro de estudo — Física</h2>
 <p>Estude na ordem abaixo. Abra um assunto, leia o resumo, confira as fórmulas e só depois vá às questões. Você pode voltar aqui sempre que precisar.</p>
 <div class="study-steps"><span>1. Ler o conteúdo</span><span>2. Identificar os dados</span><span>3. Escolher a fórmula</span><span>4. Resolver com calma</span><span>5. Conferir o resultado</span></div>
-<div class="finder" id="contentFinder"><b>🔎 Encontre um assunto — escreva ou fale</b><p class="small">Exemplo: diga “espelho convexo”. A página abre o conteúdo correspondente para ele.</p><div class="finder-row"><input id="topicSearch" type="search" placeholder="Digite: espelho convexo, Coulomb, refração..." aria-label="Buscar assunto"><button type="button" id="searchTopic">Buscar</button><button type="button" id="voiceTopic">🎙️ Falar</button></div><div class="finder-status" id="finderStatus" aria-live="polite">A busca também reconhece palavras faladas, se o navegador permitir o microfone.</div></div>\n<div id="topicGuide">
+<div class="finder" id="contentFinder"><b>🔎 Encontre um assunto — escreva ou fale</b><p class="small">Exemplo: diga “espelho convexo”. A página abre o conteúdo correspondente para ele.</p><div class="finder-row"><input id="topicSearch" type="search" placeholder="Digite: espelho convexo, Coulomb, refração..." aria-label="Buscar assunto"><button type="button" id="searchTopic">Buscar</button><button type="button" id="voiceTopic">🎙️ Falar</button></div><div class="finder-status" id="finderStatus" aria-live="polite">A busca também reconhece palavras faladas, se o navegador permitir o microfone.</div></div>
+<div id="topicGuide">
 <details class="lesson" open><summary>01 · Espelhos planos e esféricos</summary><div class="lesson-body"><p><b>Espelho plano:</b> a imagem é virtual, direita, do mesmo tamanho e fica à mesma distância atrás do espelho que o objeto está à frente.</p><p><b>Espelho côncavo:</b> pode formar imagens reais ou virtuais, dependendo da posição do objeto.</p><div class="formula" style="background:#fff3d9;border:1px solid #e5c36a"><b>ESPELHO CONVEXO — OLHE AQUI</b><p>É a superfície refletora abaulada para fora. A imagem é sempre <b>virtual, direita e reduzida</b>. Ela aparece atrás do espelho, entre o vértice (V) e o foco (F). A distância focal é negativa (f &lt; 0).</p><p><b>Para lembrar:</b> convexo = imagem menor, direita e virtual. É o tipo usado para ampliar o campo de visão, como em retrovisores externos.</p></div><div class="formula">Equação de Gauss: 1/f = 1/p + 1/p' · Ampliação: A = −p'/p · h' = A·h</div><p><b>Como resolver:</b> identifique f e p; calcule p'; depois calcule A e h'. Use os sinais para classificar a imagem.</p><p class="source-note">Fórmulas presentes nas anotações de aula enviadas.</p></div></details>
 <details class="lesson"><summary>02 · Refração da luz</summary><div class="lesson-body"><p>Refração é a mudança de direção e de velocidade da luz ao passar de um meio para outro. A frequência permanece constante; velocidade e comprimento de onda mudam. Ao entrar em meio de maior índice, a luz diminui a velocidade e se aproxima da normal.</p><div class="formula">Lei de Snell: n₁·sen(i) = n₂·sen(r) · Índice: n = c/v</div><p><b>Como resolver:</b> identifique os índices e o ângulo de incidência; aplique Snell; depois, se necessário, use n=c/v.</p><p class="source-note">Lei de Snell e índice de refração aparecem nas anotações de aula.</p></div></details>
 <details class="lesson"><summary>03 · Lentes esféricas</summary><div class="lesson-body"><p>Lentes convergentes aproximam raios paralelos do eixo e têm foco real. Lentes divergentes afastam os raios e têm foco virtual. A posição do objeto determina a posição e as características da imagem.</p><div class="formula">Equação das lentes: 1/f = 1/p + 1/p' · Vergência: V = 1/f (f em metros)</div><p><b>Como resolver:</b> calcule p'; depois encontre a ampliação e a altura da imagem. Converta a distância focal para metros ao calcular a vergência.</p><p class="source-note">Equação e vergência aparecem nas anotações de aula.</p></div></details>
@@ -128,19 +130,20 @@ $('installApp').onclick=async()=>{
  $('installHelp').textContent=isIOS?'No Safari: toque no botão Compartilhar (quadrado com seta para cima), role a lista e escolha “Adicionar à Tela de Início”; confirme em Adicionar.':'Se o navegador oferecer “Instalar app” ou “Adicionar à tela inicial”, escolha essa opção no menu ⋮.';
 };
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/fisica/sw.js').catch(()=>{}));}
-\nfunction normalizeText(v){return (v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\\s]/g,' ').replace(/\\s+/g,' ').trim()}
+
+function normalizeText(v){return (v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
 function editDistance(a,b){const row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const old=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=old}}return row[b.length]}
 function wordSimilarity(a,b){if(a===b)return 1;if(!a||!b)return 0;const d=editDistance(a,b);return 1-d/Math.max(a.length,b.length)}
 function findTopic(query){
  const q=normalizeText(query);
  if(!q){$('finderStatus').textContent='Digite ou fale o nome de um assunto.';return}
  const lessons=[...document.querySelectorAll('#topicGuide .lesson')];
- const qWords=q.split(/\\s+/).filter(Boolean);
+ const qWords=q.split(/\s+/).filter(Boolean);
  const ranked=lessons.map(el=>{
   const title=normalizeText(el.querySelector('summary').innerText);
   const body=normalizeText(el.innerText);
-  const titleWords=title.split(/\\s+/);
-  const scores=qWords.map(w=>Math.max(...titleWords.map(t=>wordSimilarity(w,t)),...body.split(/\\s+/).slice(0,90).map(t=>wordSimilarity(w,t))));
+  const titleWords=title.split(/\s+/);
+  const scores=qWords.map(w=>Math.max(...titleWords.map(t=>wordSimilarity(w,t)),...body.split(/\s+/).slice(0,90).map(t=>wordSimilarity(w,t))));
   const titleScore=qWords.reduce((sum,w)=>sum+Math.max(...titleWords.map(t=>wordSimilarity(w,t))),0)/qWords.length;
   const coverage=scores.filter(v=>v>=0.72).length/qWords.length;
   const exactPhrase=title.includes(q)?0.35:0;
