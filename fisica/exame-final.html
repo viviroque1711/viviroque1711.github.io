@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Física · Exame final | Jorge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--ink:#17212b;--muted:#596879;--line:#dce3e9;--a:#0f6e78;--soft:#e3f2f3;--ok:#23784a;--okbg:#e5f4e9;--bad:#a73530;--badbg:#fbe9e7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 70px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center}.top a{color:var(--a);font-weight:bold;text-decoration:none}
+.kicker{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:bold;margin-top:24px}
+h1,h2{font-family:"Bricolage Grotesque",sans-serif;line-height:1.12}h1{font-size:clamp(30px,7vw,44px);margin:6px 0 10px}h2{font-size:23px;margin:0}
+p{margin:8px 0}.muted{color:var(--muted)}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.progress{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:16px 0}.progress i{display:block;height:100%;width:0;background:var(--a);transition:width .2s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;gap:10px}.question{font-weight:bold;font-size:20px;margin:14px 0}
+.options{display:grid;gap:9px}.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}.opt b{color:var(--a);min-width:24px}.opt:hover{border-color:var(--a)}.opt:disabled{cursor:default}.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--bad);background:var(--badbg)}
+button.primary,button.secondary{font:700 16px "Atkinson Hyperlegible";border-radius:10px;padding:11px 16px;cursor:pointer}.primary{background:var(--a);border:1px solid var(--a);color:white}.secondary{background:white;border:1px solid var(--line);color:var(--ink)}
+.feedback{padding:14px;border-radius:12px;margin-top:14px}.feedback.good{background:var(--okbg)}.feedback.no{background:var(--badbg)}
+.steps{display:grid;gap:8px;margin-top:14px}.steps label{font-weight:bold;font-size:14px}.steps input,.steps textarea{width:100%;font:16px "Atkinson Hyperlegible";padding:10px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}.steps textarea{min-height:56px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.hidden{display:none!important}.formula{background:var(--soft);padding:12px;border-radius:10px;font-weight:bold;overflow-wrap:anywhere}
+.small{font-size:14px}.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--soft);padding:14px;border-radius:12px}.stat strong{display:block;font:800 28px "Bricolage Grotesque"}
+@media(min-width:600px){.steps{grid-template-columns:1fr 1fr}.steps .wide{grid-column:1/-1}}
+</style></head>
+<body><main>
+<div class="top"><a href="../">← Portal de estudos</a><a href="./">Resumo de Física</a></div>
+<div class="kicker">Colégio Parthenon · 2ª série do Ensino Médio · 2026</div>
+<h1>Física — preparação para o exame final</h1>
+<p class="muted">Jorge, uma questão por vez. O objetivo é acertar e aprender a organizar a resposta. Leia com calma.</p>
+<div class="panel" id="intro">
+<h2>Como responder questões de cálculo</h2>
+<p>Antes de calcular, organize seu pensamento nesta ordem:</p>
+<div class="formula">1. Dados → 2. O que a questão pede → 3. Fórmula → 4. Substituição → 5. Cálculo → 6. Resposta com unidade</div>
+<p class="small muted">Este treino combina os tópicos do edital com as fórmulas e exemplos das anotações de aula enviadas. Os exercícios são autorais, não são questões oficiais da escola ou do SAS.</p>
+<button class="primary" id="start">Começar quiz</button>
+</div>
+<div class="panel hidden" id="quiz">
+<div class="meta"><span id="topic"></span><span id="count"></span></div><div class="progress"><i id="bar"></i></div>
+<div class="question" id="q"></div><div class="muted small" id="ask"></div>
+<div class="options" id="opts"></div>
+<div id="fb" class="feedback hidden" aria-live="polite"></div>
+<div class="steps hidden" id="steps">
+<div><label for="dados">1. Quais são os dados?</label><textarea id="dados" placeholder="Anote os valores e unidades..."></textarea></div>
+<div><label for="procura">2. O que a questão pede?</label><textarea id="procura" placeholder="Quero descobrir..."></textarea></div>
+<div><label for="formula">3. Qual fórmula usar?</label><textarea id="formula" placeholder="Escreva a relação física..."></textarea></div>
+<div class="wide"><label for="conta">4. Como fica a substituição e o cálculo?</label><textarea id="conta" placeholder="Substitua os valores e resolva..."></textarea></div>
+</div>
+<div class="actions"><button class="secondary hidden" id="showSteps">Treinar a organização da resposta</button><button class="primary hidden" id="next">Próxima questão →</button></div>
+</div>
+<div class="panel hidden" id="end"><h2>Resultado do treino</h2><div class="summary"><div class="stat"><strong id="score">0/12</strong><span>Acertos</span></div><div class="stat"><strong id="pct">0%</strong><span>Aproveitamento</span></div></div><p id="message"></p><p><b>Revisão:</b> refaça as questões que errou e leia a resolução com atenção.</p><button class="primary" id="again">Refazer quiz</button></div>
+</main>
+<script>
+const bank=[
+{t:"Espelhos esféricos",q:"Um objeto está a 30 cm de um espelho côncavo de distância focal 10 cm. Onde se forma a imagem?",a:["15 cm à frente do espelho","15 cm atrás do espelho","30 cm à frente do espelho","10 cm atrás do espelho"],c:0,why:"Equação dos espelhos: 1/f = 1/p + 1/p'. Substituindo: 1/10 = 1/30 + 1/p'. Então 1/p' = 1/10 − 1/30 = 2/30 = 1/15. Logo p' = 15 cm. Como p' é positivo, a imagem é real.",f:"1/f = 1/p + 1/p'"},
+{t:"Refração da luz",q:"A luz passa do ar (n₁ = 1,0) para um meio de índice 1,5. O que acontece com sua velocidade?",a:["Aumenta","Diminui","Permanece igual","Torna-se zero"],c:1,why:"O índice de refração é n = c/v. Para um índice maior, a velocidade no meio é menor. A frequência permanece constante na refração.",f:"n = c/v"},
+{t:"Lentes esféricas",q:"Uma lente convergente recebe raios de luz paralelos ao eixo principal. Após atravessá-la, os raios:",a:["Divergem como se viessem do foco","Convergem para o foco imagem","Continuam sempre paralelos","São refletidos para trás"],c:1,why:"A lente convergente reúne raios paralelos em seu foco imagem. A lente divergente espalha os raios, como se viessem de um foco virtual.",f:"Vergência: V = 1/f (f em metros)"},
+{t:"Lei de Coulomb",q:"Duas cargas puntiformes exercem força elétrica de 36 N. Se a distância entre elas triplicar, qual será a nova força?",a:["108 N","36 N","12 N","4 N"],c:3,why:"A força é inversamente proporcional ao quadrado da distância. Triplicar a distância divide a força por 3² = 9. Portanto, 36/9 = 4 N.",f:"F = k · |q₁q₂| / d²"},
+{t:"Campo elétrico",q:"Uma carga de prova positiva é colocada em um campo elétrico uniforme que aponta para a direita. Qual é o sentido da força elétrica?",a:["Para a esquerda","Para a direita","Perpendicular ao campo","A força é nula"],c:1,why:"Para carga positiva, a força tem o mesmo sentido do campo elétrico. Para carga negativa, teria sentido oposto.",f:"F = q · E"},
+{t:"Leis de Ohm",q:"Um resistor de 6 Ω é ligado a uma tensão de 18 V. Qual corrente elétrica o atravessa?",a:["3 A","6 A","12 A","108 A"],c:0,why:"Primeira Lei de Ohm: U = R·i. Isolando i: i = U/R = 18/6 = 3 A.",f:"U = R · i"},
+{t:"Circuitos — série e paralelo",q:"Dois resistores de 4 Ω e 8 Ω estão ligados em série. Qual é a resistência equivalente?",a:["2,7 Ω","4 Ω","12 Ω","32 Ω"],c:2,why:"Em série, as resistências são somadas: Req = 4 + 8 = 12 Ω. A corrente é a mesma em todos os resistores.",f:"Req = R₁ + R₂ + ..."},
+{t:"Geradores elétricos",q:"Um gerador tem força eletromotriz de 12 V, resistência interna de 1 Ω e fornece corrente de 2 A. Qual é a tensão nos terminais?",a:["14 V","12 V","10 V","6 V"],c:2,why:"U = ε − r·i. Substituindo: U = 12 − 1·2 = 10 V.",f:"U = ε − r · i"},
+{t:"Campo magnético em fios",q:"Ao aumentar a corrente elétrica em um fio retilíneo longo, mantendo a mesma distância, o campo magnético ao redor do fio:",a:["Diminui","Aumenta","Não muda","Desaparece"],c:1,why:"O campo magnético é diretamente proporcional à corrente elétrica e inversamente proporcional à distância ao fio.",f:"B = μ₀ · i / (2πr)"},
+{t:"Força magnética",q:"Uma carga se movimenta paralelamente às linhas de um campo magnético uniforme. Qual é a força magnética?",a:["Máxima","Nula","Igual ao peso","Depende apenas da massa"],c:1,why:"F = |q|vB senθ. Movimento paralelo significa θ = 0° e sen 0° = 0. Portanto, a força magnética é nula.",f:"F = |q| · v · B · senθ"},
+{t:"Indução magnética",q:"O fluxo magnético através de uma espira varia com o tempo. Segundo Faraday, surge uma força eletromotriz induzida. A Lei de Lenz determina:",a:["O valor da resistência da espira","O sentido que se opõe à variação do fluxo","A velocidade da luz","A massa do ímã"],c:1,why:"A corrente induzida tem sentido tal que o campo magnético que ela cria se opõe à variação do fluxo magnético que a produziu.",f:"ε = −ΔΦ/Δt"},
+{t:"Ondulatória e ondas estacionárias",q:"Uma corda de 1,2 m, fixa nas duas extremidades, vibra no terceiro harmônico. Qual é o comprimento de onda?",a:["3,6 m","2,4 m","1,2 m","0,8 m"],c:3,why:"Para corda fixa nas duas extremidades: L = nλ/2. Logo λ = 2L/n = 2·1,2/3 = 0,8 m. O terceiro harmônico apresenta três ventres.",f:"L = nλ/2"}
+];
+let pos=0,correct=0,answered=false,wrong=[];
+const $=id=>document.getElementById(id);
+function start(){pos=0;correct=0;wrong=[];$('intro').classList.add('hidden');$('end').classList.add('hidden');$('quiz').classList.remove('hidden');render()}
+function render(){answered=false;const x=bank[pos];$('topic').textContent=x.t;$('count').textContent='Questão '+(pos+1)+' de '+bank.length;$('bar').style.width=(pos/bank.length*100)+'%';$('q').textContent=x.q;$('ask').textContent='Escolha uma alternativa. Depois, leia a explicação e organize a resposta.';$('opts').innerHTML=x.a.map((v,i)=>'<button class="opt" data-i="'+i+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+v+'</span></button>').join('');$('fb').classList.add('hidden');$('steps').classList.add('hidden');$('showSteps').classList.add('hidden');$('next').classList.add('hidden');['dados','procura','formula','conta'].forEach(id=>$(id).value='')}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||answered)return;answered=true;const x=bank[pos],pick=+b.dataset.i;document.querySelectorAll('.opt').forEach((o,i)=>{o.disabled=true;if(i===x.c)o.classList.add('good');else if(i===pick)o.classList.add('no')});if(pick===x.c)correct++;else wrong.push(x.t);$('fb').className='feedback '+(pick===x.c?'good':'no');$('fb').innerHTML='<b>'+(pick===x.c?'Muito bem!':'Vamos corrigir o raciocínio.')+'</b><p>'+x.why+'</p><p><b>Relação física:</b> '+x.f+'</p>';$('showSteps').classList.remove('hidden');$('next').classList.remove('hidden');$('next').textContent=pos===bank.length-1?'Ver resultado':'Próxima questão →'});
+$('showSteps').onclick=()=>{$('steps').classList.remove('hidden');$('steps').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('next').onclick=()=>{if(pos<bank.length-1){pos++;render()}else finish()};
+function finish(){$('quiz').classList.add('hidden');$('end').classList.remove('hidden');$('score').textContent=correct+'/'+bank.length;$('pct').textContent=Math.round(correct/bank.length*100)+'%';$('message').textContent=wrong.length?'Assuntos para revisar: '+wrong.join(', ')+'.':'Excelente! Revise as resoluções e pratique a escrita completa das respostas.'}
+$('start').onclick=start;$('again').onclick=start;
+</script></body></html>
