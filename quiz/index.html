@@ -1008,6 +1008,7 @@ let run=null;
 function setTheme(m){m=m||cfg.m;document.body.classList.toggle("bio",m==="b");document.body.classList.toggle("lit",m==="l");document.body.classList.toggle("fis",m==="f");document.body.classList.toggle("his",m==="h");document.body.classList.toggle("por",m==="p");document.body.classList.toggle("soc",m==="s");document.body.classList.toggle("red",m==="r")}
 
 function setup(){
+ if(cfg.m==="x"){provas();return}
  cfg.lv=2;
  setTheme();
  const caps=CAPS.filter(c=>cfg.m==="t"||c.m===cfg.m);
@@ -1031,6 +1032,7 @@ function setup(){
    <button data-m="s" aria-pressed="${cfg.m==="s"}">Sociologia</button>
    <button data-m="r" aria-pressed="${cfg.m==="r"}">Redação</button>
    <button data-m="t" aria-pressed="${cfg.m==="t"}">Tudo misturado</button>
+   <button data-m="x" aria-pressed="false">Provas finais (sem gabarito)</button>
   </div>
   <p class="small" style="margin:0">Todas as questões são de <b>nível prova</b>: análise de afirmações, situações-problema, trechos para interpretar e as pegadinhas mais cobradas.</p>
   <div class="eyebrow">2. Capítulos</div>
@@ -1092,6 +1094,61 @@ function setup(){
  document.getElementById("all").onclick=()=>{cfg.sel=caps.map(c=>c.k);setup()};
  document.getElementById("none").onclick=()=>{cfg.sel=[];app.querySelectorAll("#caps input").forEach(i=>i.checked=false);info()};
  document.getElementById("go").onclick=()=>{let p=shuffle(pool());if(cfg.n)p=p.slice(0,cfg.n);start(p,false)};
+}
+
+/* Questões das provas finais de 2026, transcritas das fotos, sem respostas. d = matéria, n = número, v = valor, c = contexto, s = enunciado. */
+const EX=[
+{d:"Biologia",n:"Questão 1",v:"1,0 ponto",s:"Competição é um processo que envolve duas ou mais espécies que utilizam os mesmos recursos. Nicho, habitat e nível trófico são conceitos usados para descrever a associação de uma espécie com o meio (biótico e abiótico) em que vive, e são fundamentais para a compreensão do ecossistema. Considerando os conceitos de nicho, habitat e nível trófico, defina qual deles é o mais eficiente na detecção de processos de competição entre duas espécies, justificando por que ele é superior aos outros dois."},
+{d:"Biologia",n:"Questão 2",v:"1,0 ponto",s:"Considere uma cadeia alimentar de uma lagoa: algas → peixes pequenos → peixes maiores → aves. O que ocorreria com a população de aves se desaparecessem os peixes pequenos? Justifique."},
+{d:"Biologia",n:"Questão 3a",v:"0,5 ponto",c:"A intensificação do efeito estufa e as mudanças climáticas são apontadas como prováveis causas de vários desastres ambientais recentes. Durante muito tempo, falou-se que o reflorestamento seria uma medida capaz de minimizar os efeitos do aquecimento do planeta.",s:"Qual é o nome do processo metabólico realizado pelos vegetais que estaria envolvido nesse raciocínio?"},
+{d:"Biologia",n:"Questão 7",v:"1,0 ponto",c:"As substâncias orgânicas que nutrem as plantas são produzidas pela fotossíntese, em células com cloroplastos, principalmente nas folhas. Nesse processo, que usa a luz como fonte de energia, a água (H₂O) e o gás carbônico (CO₂) reagem e originam moléculas orgânicas. A água é absorvida principalmente pela raiz, e o CO₂ entra pelos estômatos.",s:"A abertura dos estômatos depende de diversos fatores ambientais. Cite <b>dois fatores ambientais</b> que afetam a abertura estomática e explique como isso ocorre."},
+{d:"Química",n:"Frente I · Questão 4",v:"1,0 ponto",s:"500 mL de solução 1 mol/L de ácido clorídrico (HCl) são colocados em um frasco onde existiam 250 mL de solução 2 mol/L de hidróxido de sódio (NaOH).<br>a) A solução resultante será ácida, básica ou neutra?<br>b) Qual é a concentração, em mol/L, do sal resultante?"},
+{d:"Química",n:"Frente I · Questão 5",v:"1,0 ponto",s:"Misturam-se 100 mL de uma solução aquosa 2 mol/L de NaCl com 100 mL de uma solução aquosa 1 mol/L de KCl. Quais são as concentrações molares (mol/L) de Na⁺, K⁺ e Cl⁻ na solução resultante?"},
+{d:"Química",n:"Frente I · Questão 7",v:"1,5 ponto",c:"O gráfico da prova mostra a variação de entalpia na combustão do metano: reagentes (CH₄ + 2 O₂) em −75,0 kJ; estado de transição em 100,0 kJ; produtos (CO₂ + 2 H₂O) em −965,4 kJ.",s:"a) Trata-se de uma reação endotérmica ou exotérmica? Justifique.<br>b) Qual é o valor do ΔH dessa reação? Apresente os cálculos.<br>c) Qual é a energia de ativação dessa reação? Apresente os cálculos.<br>d) Explique o que significa e o que é formado no estado de transição, e relacione com o conceito de choques efetivos."},
+{d:"Química",n:"Frente II · Questão 1",c:"Partindo do ácido propanoico (CH₃–CH₂–COOH): o composto A é obtido ao substituir o hidrogênio da hidroxila por um grupo metila; o composto B, ao substituir a hidroxila por um grupo metila; e o composto C, ao substituir a hidroxila por um átomo de hidrogênio.",s:"a) Escreva a fórmula estrutural e determine a função orgânica do composto A.<br>b) Escreva a estrutura e determine a função orgânica do composto B.<br>c) Escreva a estrutura e determine a função orgânica do composto C.<br>d) Quais são os nomes oficiais (IUPAC) dos compostos A, B e C?"},
+{d:"Química",n:"Frente II · Questão 4",s:"Escreva as fórmulas estruturais dos compostos e determine o tipo de isomeria plana (constitucional) de cada par:<br>a) butan-1-ol e butan-2-ol<br>b) pent-2-eno e 2-metilbut-2-eno<br>c) propanal e propanona<br>d) metoxipropano e etoxietano"},
+{d:"Química",n:"Frente II · Questão 5",c:"Álcoois podem ser obtidos pela hidratação de alcenos, catalisada por ácido sulfúrico. A reação segue a regra de Markovnikov, que prevê a adição do hidrogênio da água ao carbono mais hidrogenado do alceno.",s:"a) Escreva a equação química balanceada da hidratação catalisada do but-1-eno.<br>b) Escreva o nome oficial do produto formado."},
+{d:"Matemática",n:"Questão 1",s:"Para combater o desperdício de água, um complexo hospitalar investiu R$ 77.000,00 na construção de um reservatório de água de reúso, feito a partir do nível do chão, no formato de um cilindro circular reto com raio da base de r metros e profundidade de p metros, com capacidade total de 248.000 litros. O custo seguiu o planejado: o primeiro metro de profundidade custou R$ 1.000,00, e cada metro seguinte custou R$ 300,00 a mais que o anterior, até completar os p metros. Use π = 3,1 e apresente os cálculos.<br>a) Determine o valor de p, em metros.<br>b) Determine o valor de r, em metros."},
+{d:"Matemática",n:"Questão 3",c:"A figura da prova mostra o hexágono com um lado apoiado na reta e o ponto P no centro.",s:"O centro de um hexágono regular é o ponto P(4, 2), e um de seus lados está sobre a reta 4x − 3y + 5 = 0.<br>a) Determine a área do hexágono regular.<br>b) Determine a área total (expressa como um produto de dois fatores) e o volume de um prisma hexagonal regular de altura 5√3 que tem esse hexágono como uma de suas bases."},
+{d:"Matemática",n:"Questão 5",s:"Considere os pontos P(2, 4), Q(−1, 0) e S(−5, 3).<br>a) Determine as equações das retas que contêm os segmentos PQ, PS e QS.<br>b) O triângulo de vértices P, Q e S é retângulo? Justifique."},
+{d:"Gramática",n:"Questão 1",c:"Texto: trecho da canção “Meninos e Meninas” (Legião Urbana), que está na prova impressa.",s:"a) Identifique no trecho um período com duas orações coordenadas e copie-o.<br>b) Do ponto de vista da variação linguística, como poderíamos substituir a expressão “português errado”?"},
+{d:"Gramática",n:"Questão 2",c:"Mesmo trecho da questão 1.",s:"a) Identifique um verso em que o sujeito está oculto e escreva-o.<br>b) Apresente uma hipótese do motivo pelo qual frequentemente as pessoas, no caso compositores e cantores, “cantam em português errado”."},
+{d:"Gramática",n:"Questão sem número visível na foto",s:"a) Una com um conectivo o período “comecei a chorar, pensando que eu era uma mãe ruim”, fazendo as modificações necessárias.<br>b) Analise sintaticamente o período em destaque (o destaque está na prova impressa)."},
+{d:"Gramática",n:"Questão 6",s:"No período “Atualmente, a Organização das Nações Unidas (ONU) estima que faltarão nove milhões de enfermeiros”, se cada verbo é uma oração, quantas orações há? Justifique apresentando os verbos."},
+{d:"Gramática",n:"Questão 7",c:"Texto: trecho da canção “Canção da América” (Milton Nascimento), que está na prova impressa, com os conectivos “mas” e “e” grifados.",s:"Na canção, algumas passagens indicam contrastes marcados pelo uso dos conectivos grifados. Quais contrastes são apresentados pelas orações?"},
+{d:"Gramática",n:"Questão 10",c:"Período sobre o gesto do sargento Sílvio (na prova impressa), com a oração em destaque “que pulou no poço das ariranhas”.",s:"a) Identifique o tipo da oração em destaque.<br>b) Aponte a função sintática do “que” na oração em destaque."},
+{d:"Produção textual",n:"Proposta de redação",c:"Textos motivadores da prova: I. Lei nº 8.069/1990 (ECA), artigos 1º a 3º; II. texto sobre o caráter pedagógico das medidas socioeducativas e a ressocialização do adolescente infrator; III. gráfico dos atos infracionais (ações contra o patrimônio, roubo, furto e homicídio); IV. dados sobre o aumento de adolescentes em privação de liberdade de 2009 a 2015; V. fala de uma promotora sobre o perfil social dos jovens que chegam ao Judiciário.",s:"Com base nos textos motivadores, escreva um texto dissertativo-argumentativo sobre a ressocialização de adolescentes infratores no Brasil, com proposta de intervenção. Use até 30 linhas. (O enunciado exato está na prova impressa.)"},
+{d:"Investigação forense",n:"Questão 1",c:"Referência da fórmula datiloscópica: verticilo = V no polegar e 4 nos demais dedos; presilha externa = E e 3; presilha interna = I e 2; arco = A e 1; dedo defeituoso = X; dedo faltante = 0. Fórmula = mão direita / mão esquerda, na ordem polegar, indicador, médio, anelar e mínimo. As 10 digitais estão só na prova impressa.",s:"a) Classifique cada uma das digitais em arco, verticilo, presilha externa ou presilha interna.<br>b) Monte a fórmula datiloscópica da pessoa incriminada."},
+{d:"Investigação forense",n:"Questão 3",s:"a) Explique a importância da balística e as informações que ela pode fornecer na ciência forense, com exemplos.<br>b) Considere um tiro disparado de uma trincheira, em lançamento oblíquo a 30° com velocidade inicial de 50 m/s. Determine V₀ₓ, V₀ᵧ, o deslocamento horizontal (x), a altura máxima atingida (h) e o tempo total de queda (t). Considere sen 30° = 0,5 e cos 30° = 0,87."},
+{d:"Investigação forense",n:"Questão 5",c:"Para analisar gasolina adulterada, foi feito o experimento da proveta (figura na prova): gasolina e água iniciais = 20 mL; fase aquosa após a mistura = 45 mL.",s:"a) Qual é o teor alcoólico dessa gasolina? Apresente os cálculos.<br>b) Quais substâncias estão na fase aquosa, e por que ela fica na parte de baixo da proveta? Explique quimicamente por que esse experimento permite determinar o teor alcoólico da gasolina."}
+];
+const DISC=[...new Set(EX.map(e=>e.d))];
+const TA="font:inherit;font-size:16px;width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical";
+function provas(){
+ run=null;
+ setTheme("x");
+ const d=DISC.includes(store.pd)?store.pd:DISC[0];
+ const r=store.rasc=store.rasc||{};
+ const list=EX.filter(e=>e.d===d);
+ app.innerHTML=`
+ <header><div class="eyebrow"><a href="../" style="font-size:13px;font-weight:700;color:inherit;opacity:.75;text-decoration:none;margin-right:8px">← Início</a>Provas finais 2026 · 2ª série</div><h1>Treino das provas finais</h1>
+ <p class="lead">As questões das provas finais, sem as respostas. Escreva a resolução no espaço de cada questão; o texto fica guardado neste aparelho.</p></header>
+ <section class="panel"><div class="eyebrow">Matéria</div>
+  <div class="seg" id="pd">${DISC.map(x=>`<button data-d="${x}" aria-pressed="${x===d}">${x} (${EX.filter(e=>e.d===x).length})</button>`).join("")}</div>
+  <div class="row"><button class="btn ghost" id="back">Voltar ao quiz</button></div></section>
+ ${list.map((e,i)=>{const id=d+"|"+e.n;return `<section class="panel"><div class="top"><span class="eyebrow">${d} · ${e.n}</span>${e.v?`<span class="small">${e.v}</span>`:""}</div>
+  ${e.c?`<p class="small" style="margin:0">${e.c}</p>`:""}
+  <p style="margin:0;font-size:18px;line-height:1.5">${e.s}</p>
+  <label class="small" for="ans${i}">Sua resposta</label>
+  <textarea id="ans${i}" data-id="${id}" rows="6" style="${TA}">${esc(r[id]||"")}</textarea></section>`}).join("")}
+ <p class="small">Algumas questões das provas não apareceram nas fotos e por isso não estão aqui.</p>
+ <div class="row"><button class="btn ghost" id="back2">Voltar ao quiz</button></div>`;
+ app.querySelectorAll("#pd button").forEach(b=>b.onclick=()=>{store.pd=b.dataset.d;save();provas()});
+ const back=()=>{cfg.m="q";cfg.sel=null;store.m="q";save();setup()};
+ document.getElementById("back").onclick=back;
+ document.getElementById("back2").onclick=back;
+ app.querySelectorAll("textarea").forEach(t=>t.oninput=()=>{r[t.dataset.id]=t.value;save()});
+ window.scrollTo({top:0});
 }
 
 function start(list,retry){
