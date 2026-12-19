@@ -8,7 +8,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f6f8fa",
-  "theme_color": "#0f6e78",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "/fisica/icon.svg",
