@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="icon" href="/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Estudos Jorge"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
-<title>Aprender · Química, Soluções e concentração</title>
+<title>Aprender · Estudos do ensino médio</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -101,6 +101,7 @@ footer b{color:var(--brilho)}
 <div id="folha" aria-hidden="true"></div>
 <footer>Um software da <b>Roque Business Evolution</b></footer>
 <script src="quimica-solucoes.js"></script>
+<script src="quimica-termoquimica.js"></script>
 <script>
 const app=document.getElementById("app"),folha=document.getElementById("folha");
 const KEY="aprender-v1";
@@ -109,7 +110,7 @@ st.feito=st.feito||{};st.diag=st.diag||null;st.txt=st.txt||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const DEG={diag:["Comece aqui","Descubra em 5 minutos se falta alguma base."],base:["Degrau 1 · Base","Para quem precisa arrumar contas e unidades antes."],colegio:["Degrau 2 · Nível do colégio","O conteúdo da prova, com questões adaptadas do ENEM."],desafio:["Degrau 3 · Desafio","Questões no estilo Fuvest, Unicamp e ITA."]};
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/<[^>]+>/g," ").toLowerCase();
-const num=s=>{s=String(s).trim().replace(/\s/g,"");if(s.includes(",")&&s.includes("."))s=s.replace(/\./g,"");s=s.replace(",",".");return s===""?NaN:Number(s)};
+const num=s=>{s=String(s).trim().replace(/\s/g,"").replace(/[−–—]/g,"-");if(s.includes(",")&&s.includes("."))s=s.replace(/\./g,"");s=s.replace(",",".");return s===""?NaN:Number(s)};
 const fmt=x=>String(x).replace(".",",");
 const allLic=()=>MODULOS.flatMap(m=>m.licoes.map(l=>({m,l})));
 const find=id=>allLic().find(x=>x.l.id===id);
@@ -120,16 +121,23 @@ function route(){
  const [a,b]=h.split("/");
  if(a==="licao"&&find(b))licao(b);
  else if(a==="busca")busca(decodeURIComponent(b||""));
- else home();
+ else if(a==="modulo"&&MODULOS.find(m=>m.id===b))home(MODULOS.find(m=>m.id===b));
+ else inicio();
  window.scrollTo({top:0});
 }
 addEventListener("hashchange",route);
 
 /* ---------- início ---------- */
-function home(){
- const m=MODULOS[0];const ls=m.licoes;const n=ls.filter(l=>st.feito[l.id]).length;
- const rec=recomendada();
- let html=`<div class="eb">${m.materia}</div><h1 style="font-size:clamp(26px,5vw,36px);margin-top:4px">${m.titulo}</h1><p>${m.resumo}</p>
+function inicio(){
+ const mats=[...new Set(MODULOS.map(m=>m.materia))];
+ app.innerHTML=`<h1 style="font-size:clamp(26px,5vw,36px)">O que vamos estudar hoje?</h1><p>Escolha um módulo. Cada um começa com um teste rápido de base e sobe até o nível do colégio. Se preferir, use a busca lá em cima.</p>`+
+ mats.map(mt=>`<section class="grupo"><h2>${mt}</h2>`+MODULOS.filter(m=>m.materia===mt).map(m=>{const n=m.licoes.filter(l=>st.feito[l.id]).length;return `<button class="lic ${n===m.licoes.length?"feito":""}" data-mod="${m.id}"><span class="n">${n===m.licoes.length?"✓":n}</span><span class="t">${m.titulo}<br><small style="font-weight:400;color:#4d5b70">${n} de ${m.licoes.length} lições</small></span></button>`}).join("")+`</section>`).join("");
+ app.querySelectorAll("[data-mod]").forEach(b=>b.onclick=()=>location.hash="#/modulo/"+b.dataset.mod);
+}
+function home(m){
+ const ls=m.licoes;const n=ls.filter(l=>st.feito[l.id]).length;
+ const rec=recomendada(m);
+ let html=`<button class="voltar" onclick="location.hash='#/'">← Todos os módulos</button><div class="eb">${m.materia}</div><h1 style="font-size:clamp(26px,5vw,36px);margin-top:4px">${m.titulo}</h1><p>${m.resumo}</p>
  <div class="prog" aria-label="Progresso"><i style="width:${Math.round(n/ls.length*100)}%"></i></div><p style="font-size:15px;color:#4d5b70;margin:6px 0 0">${n} de ${ls.length} lições feitas</p>`;
  if(rec)html+=`<div class="card rec"><span class="tag">Próximo passo para você</span><p style="margin:0 0 10px"><b>${find(rec).l.titulo}</b></p><button class="btn" data-go="${rec}">Continuar daqui</button></div>`;
  for(const d of ["diag","base","colegio","desafio"]){
@@ -140,10 +148,11 @@ function home(){
  app.innerHTML=html;
  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>location.hash="#/licao/"+b.dataset.go);
 }
-function recomendada(){
- const ls=MODULOS[0].licoes;
- if(!st.diag)return "diagnostico";
- const fracas=(st.diag.fracas||[]).filter(id=>!st.feito[id]);
+function diagDe(m){st.diagM=st.diagM||{};if(!st.diagM[m.id]&&m.id==="quimica-solucoes"&&st.diag)st.diagM[m.id]=st.diag;return st.diagM[m.id]}
+function recomendada(m){
+ const ls=m.licoes;const dg=diagDe(m);const di=ls.find(l=>l.degrau==="diag");
+ if(!dg&&di)return di.id;
+ const fracas=((dg&&dg.fracas)||[]).filter(id=>!st.feito[id]&&find(id));
  if(fracas.length)return fracas[0];
  const prox=ls.find(l=>l.degrau!=="diag"&&l.degrau!=="base"&&!st.feito[l.id])||ls.find(l=>!st.feito[l.id]);
  return prox?prox.id:null;
@@ -162,9 +171,9 @@ function busca(term){
   return {m,l,s:all?s:0};
  }).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
  const hl=s=>{let o=s;for(const w of term.split(/\s+/).filter(x=>x.length>1)){o=o.replace(new RegExp("("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig"),"<mark>$1</mark>")}return o};
- app.innerHTML=`<button class="voltar" onclick="location.hash='#/'">← Voltar para a trilha</button><h1 style="font-size:24px">Resultados para “${term.replace(/</g,"&lt;")}”</h1>`+
- (res.length?`<div class="res">${res.map(({m,l})=>`<a href="#/licao/${l.id}"><b>${hl(l.titulo)}</b><small>${m.materia} · ${DEG[l.degrau][0]}</small></a>`).join("")}</div>`
-  :`<div class="card"><p>Ainda não temos esse tema. Por enquanto, o módulo disponível é <b>Química · Soluções e concentração</b>. Tente palavras como <i>concentração</i>, <i>diluição</i>, <i>mol</i> ou <i>ppm</i>.</p></div>`);
+ app.innerHTML=`<button class="voltar" onclick="location.hash='#/'">← Todos os módulos</button><h1 style="font-size:24px">Resultados para “${term.replace(/</g,"&lt;")}”</h1>`+
+ (res.length?`<div class="res">${res.map(({m,l})=>`<a href="#/licao/${l.id}"><b>${hl(l.titulo)}</b><small>${m.materia} · ${m.titulo} · ${DEG[l.degrau][0]}</small></a>`).join("")}</div>`
+  :`<div class="card"><p>Ainda não temos esse tema. Por enquanto, os módulos disponíveis são de Química: <b>Soluções e concentração</b> e <b>Termoquímica</b>. Tente palavras como <i>diluição</i>, <i>mol</i>, <i>entalpia</i> ou <i>energia de ativação</i>.</p></div>`);
 }
 
 /* ---------- lição ---------- */
@@ -172,7 +181,7 @@ function licao(id){
  const {m,l}=find(id);const ls=m.licoes;const i=ls.indexOf(l);
  let shown=1;
  const ex=l.cartoes.filter(c=>["exercicio","escolha","escreva"].includes(c.tipo)).length;
- app.innerHTML=`<button class="voltar" onclick="location.hash='#/'">← Trilha de ${m.titulo}</button>
+ app.innerHTML=`<button class="voltar" onclick="location.hash='#/modulo/${m.id}'">← Trilha de ${m.titulo}</button>
  <div class="eb">${DEG[l.degrau][0]}</div><h1 style="font-size:clamp(24px,4.5vw,32px);margin:4px 0 6px">${l.titulo}</h1>
  ${ex&&l.degrau!=="diag"?`<div class="row" style="margin-top:4px"><button class="btn sec" id="imp">🖨 Imprimir exercícios</button><label style="font-size:15px"><input type="checkbox" id="gab"> com resolução no fim</label></div>`:""}
  ${l.video?`<div class="card"><span class="tag">Vídeo da aula · ${l.video.dur}</span><p style="margin:0">${l.video.titulo}</p><div class="video"><button aria-label="Assistir ao vídeo aqui" style="background-image:url(https://i.ytimg.com/vi/${l.video.id}/hqdefault.jpg)"><span>▶ Assistir aqui</span></button></div></div>`:""}
@@ -187,7 +196,7 @@ function licao(id){
   st.feito[l.id]=true;save();
   if(l.degrau==="diag")return;
   const prox=ls[i+1],fim=document.getElementById("fim");
-  fim.innerHTML=`<div class="card" style="border:2px solid var(--ouro)"><h2 style="font-size:20px">Lição concluída ✓</h2><p>${ctx.total?`Você acertou ${ctx.acertos} de ${ctx.total} exercícios de primeira ou com uma dica. `:""}Se ficou alguma dúvida, assista ao vídeo ou refaça a lição.</p><div class="row">${prox?`<button class="btn" onclick="location.hash='#/licao/${prox.id}'">Próxima: ${prox.titulo}</button>`:""}<button class="btn sec" onclick="location.hash='#/'">Voltar para a trilha</button></div></div>`;
+  fim.innerHTML=`<div class="card" style="border:2px solid var(--ouro)"><h2 style="font-size:20px">Lição concluída ✓</h2><p>${ctx.total?`Você acertou ${ctx.acertos} de ${ctx.total} exercícios de primeira ou com uma dica. `:""}Se ficou alguma dúvida, assista ao vídeo ou refaça a lição.</p><div class="row">${prox?`<button class="btn" onclick="location.hash='#/licao/${prox.id}'">Próxima: ${prox.titulo}</button>`:""}<button class="btn sec" onclick="location.hash='#/modulo/${m.id}'">Voltar para a trilha</button></div></div>`;
   fim.scrollIntoView({behavior:"smooth",block:"start"});
  };
  const avancar=(rolar=true)=>{
@@ -206,8 +215,9 @@ function cartao(c,k,l,ctx,done){
  else if(c.tipo==="exemplo"){el.innerHTML=`<span class="tag">Exemplo resolvido</span><p><b>${c.enunciado}</b></p><ol class="passos">${c.passos.map(p=>`<li>${p}</li>`).join("")}</ol>`;el.appendChild(cont("Agora é a sua vez"))}
  else if(c.tipo==="exercicio"){
   ctx.total++;
-  el.innerHTML=`<span class="tag">${l.degrau==="diag"?"Pergunta":"Exercício"}</span><p><b>${c.enunciado}</b></p><form class="resp"><input inputmode="decimal" aria-label="Sua resposta" placeholder="sua resposta"><span class="un">${c.unidade||""}</span><button class="btn">Conferir</button></form><div class="out"></div>`;
+  el.innerHTML=`<span class="tag">${l.degrau==="diag"?"Pergunta":"Exercício"}</span><p><b>${c.enunciado}</b></p><form class="resp"><button type="button" class="btn sec sinal" aria-label="Trocar o sinal (positivo ou negativo)" title="Trocar o sinal" style="padding:10px 14px">±</button><input inputmode="decimal" aria-label="Sua resposta" placeholder="sua resposta"><span class="un">${c.unidade||""}</span><button class="btn">Conferir</button></form><div class="out"></div>`;
   let tent=0,fim=false;const f=el.querySelector("form"),inp=f.querySelector("input"),out=el.querySelector(".out");
+  f.querySelector(".sinal").onclick=()=>{if(fim)return;const v=inp.value.trim();inp.value=v.startsWith("-")||v.startsWith("−")?v.replace(/^[-−]/,""):"-"+v;inp.focus()};
   f.onsubmit=e=>{e.preventDefault();if(fim)return;const v=num(inp.value);if(isNaN(v)){inp.focus();return}
    tent++;const tol=c.tol??0.01;const ok=Math.abs(v-c.resposta)<=Math.abs(c.resposta)*tol+1e-9;
    if(ok){fim=true;if(tent<=2)ctx.acertos++;if(c.diag)ctx.diag[c.diag]=(ctx.diag[c.diag]||0)+(tent===1?0:1);
@@ -239,10 +249,12 @@ function cartao(c,k,l,ctx,done){
  else if(c.tipo==="prova"){el.innerHTML=`<span class="tag">Caiu na sua prova</span><p>${c.texto}</p><div class="row"><a class="btn sec" style="text-decoration:none" href="${c.alvo}">Abrir a questão da prova</a><button class="btn">Continuar</button></div>`;el.querySelector("button.btn").onclick=e=>{e.target.closest(".row").querySelector("button").remove();done()}}
  else if(c.tipo==="resultado"){
   const fr=Object.entries(ctx.diag).filter(([,v])=>v>0).map(([id])=>id);
-  const ord=["b-unidades","b-proporcao","b-mol"].filter(x=>fr.includes(x));
-  st.diag={fracas:ord,data:Date.now()};st.feito.diagnostico=true;save();
+  const mm=find(l.id).m;const ordem=allLic().map(x=>x.l.id);
+  const ord=fr.filter(id=>find(id)).sort((a,b)=>ordem.indexOf(a)-ordem.indexOf(b));
+  st.diagM=st.diagM||{};st.diagM[mm.id]={fracas:ord,data:Date.now()};if(mm.id==="quimica-solucoes")st.diag=st.diagM[mm.id];st.feito[l.id]=true;save();
+  const ini=mm.licoes.find(x=>x.degrau==="colegio");
   el.innerHTML=ord.length?`<h2 style="font-size:20px">Seu ponto de partida</h2><p>Vale reforçar a base antes de seguir. Comece por estas lições, nesta ordem:</p>${ord.map(id=>`<button class="lic" onclick="location.hash='#/licao/${id}'"><span class="n">→</span><span class="t">${find(id).l.titulo}</span></button>`).join("")}`
-   :`<h2 style="font-size:20px">Base em dia ✓</h2><p>Você acertou as contas de base de primeira. Pode ir direto para o nível do colégio.</p><div class="row"><button class="btn" onclick="location.hash='#/licao/c-solucao'">Começar: O que é uma solução</button></div>`;
+   :`<h2 style="font-size:20px">Base em dia ✓</h2><p>Você acertou as contas de base de primeira. Pode ir direto para o nível do colégio.</p><div class="row"><button class="btn" onclick="location.hash='#/licao/${ini.id}'">Começar: ${ini.titulo}</button></div>`;
  }
  return el;
 }
